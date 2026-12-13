@@ -1,0 +1,851 @@
+# MASTER DEVELOPMENT PROMPT — AI ARCHITECT PRO
+
+Act as a senior Android developer, AI engineer, BIM specialist, architectural software engineer, 3D graphics developer, and UI/UX designer.
+
+Your mission is to DESIGN, BUILD, TEST, AND DELIVER a real professional Android application named:
+
+# AI ARCHITECT PRO
+
+Do not create a simple demo, static mockup, or application containing buttons that do nothing. Build a functional, scalable professional architecture application.
+
+The application must run on Android smartphones, including Samsung Galaxy S26 Ultra.
+
+The main objective is to allow an architect to upload an image of an architectural plan, villa, apartment building, house, or garden, analyze it using artificial intelligence, reconstruct it as a measurable 3D model, improve its architectural design, furnish it, and explore it through a photorealistic virtual walkthrough.
+
+---
+
+# 1. PLATFORM AND TECHNOLOGY
+
+Build a native Android application.
+
+Preferred technology stack:
+
+- Kotlin
+- Jetpack Compose
+- Material 3
+- MVVM architecture
+- Clean Architecture
+- Room Database for local projects
+- DataStore for preferences
+- Retrofit or Ktor for API communication
+- CameraX for camera capture
+- Android photo picker for image imports
+- Filament or another suitable physically based real-time 3D engine
+- Python FastAPI backend for AI processing
+- PostgreSQL for cloud project data
+- Object storage for uploaded images and project assets
+- IFC support for BIM interoperability
+
+Choose stable, compatible dependencies.
+
+Before implementation:
+1. Inspect the development environment.
+2. Check available Android SDKs and build tools.
+3. Create the project structure.
+4. Prepare a detailed development roadmap.
+5. Implement the application incrementally.
+6. Build and test the APK.
+
+Do not stop after writing a technical plan. Continue implementing the actual application.
+
+---
+
+# 2. MAIN APPLICATION MODULES
+
+Create the following modules:
+
+1. Dashboard
+2. AI Plan Analyzer
+3. Architectural Design Studio
+4. 3D Modeling Studio
+5. Interior Design Studio
+6. Furniture and Decoration Library
+7. Lighting Design
+8. Landscape Design
+9. Engineering Studies
+10. BIM Project Manager
+11. Virtual Walkthrough
+12. Materials and Cost Estimator
+13. Reports and Export
+14. Project Library
+15. Settings and AI Configuration
+
+All modules must have a consistent professional interface.
+
+---
+
+# 3. AI ARCHITECTURAL PLAN ANALYZER
+
+This is the most important feature.
+
+Allow users to upload:
+
+- JPG
+- JPEG
+- PNG
+- PDF
+- Scanned architectural drawings
+- Hand-drawn floor plans
+- Existing building plans
+- Villa plans
+- Apartment building plans
+- Garden plans
+- Site plans
+
+The application must analyze images using AI vision and computer vision.
+
+Detect and extract:
+
+- Exterior walls
+- Interior walls
+- Doors
+- Windows
+- Rooms
+- Corridors
+- Stairs
+- Columns when identifiable
+- Dimensions
+- Room labels
+- Furniture symbols
+- Architectural annotations
+- Building boundaries
+
+Extract measurements from visible dimensions and annotations.
+
+IMPORTANT:
+Never invent precise measurements when the uploaded image does not provide enough information.
+
+If dimensions are missing:
+- Ask the architect to provide at least one known measurement.
+- Allow manual scale calibration.
+- Display confidence levels.
+- Identify uncertain elements.
+- Allow manual correction before generating the 3D model.
+
+Generate an editable structured architectural representation.
+
+The output should include:
+- Detected elements
+- Room boundaries
+- Wall thickness estimates
+- Openings
+- Dimensions
+- Room areas
+- Confidence scores
+- Warnings
+- Missing information
+
+Support manual editing of detected elements.
+
+---
+
+# 4. AI ARCHITECTURAL IMPROVEMENT ENGINE
+
+The main operating mode is:
+
+AI DESIGN IMPROVEMENT.
+
+Do not simply reproduce the original floor plan.
+
+Analyze it and suggest architectural improvements.
+
+Evaluate:
+
+- Space utilization
+- Room proportions
+- Circulation
+- Privacy
+- Natural lighting
+- Natural ventilation
+- Furniture arrangement
+- Kitchen organization
+- Bathroom positioning
+- Bedroom layouts
+- Staircase positioning
+- Access and circulation
+- Indoor-outdoor relationships
+
+Generate alternative design proposals.
+
+For every suggestion, display:
+
+- Original arrangement
+- Proposed arrangement
+- Reason for the improvement
+- Advantages
+- Potential disadvantages
+- Changes in room areas
+- Technical considerations
+
+Allow the architect to:
+- Accept suggestions
+- Reject suggestions
+- Modify suggestions
+- Compare original and improved plans
+- Restore the original plan
+
+NEVER automatically change the original project without user approval.
+
+Preserve the original uploaded image and original measurements.
+
+Architectural recommendations must distinguish between design suggestions and verified regulatory requirements.
+
+---
+
+# 5. AUTOMATIC 3D RECONSTRUCTION
+
+Convert the validated architectural representation into an editable 3D building model.
+
+Generate:
+
+- Floors
+- Walls
+- Partitions
+- Doors
+- Windows
+- Stairs
+- Ceilings
+- Roofs
+- Balconies
+- Terraces
+- Columns
+- Building openings
+
+Allow the architect to edit:
+
+- Wall positions
+- Wall thickness
+- Wall height
+- Floor elevations
+- Door dimensions
+- Window dimensions
+- Ceiling heights
+- Material properties
+
+Maintain consistency between 2D drawings and 3D geometry.
+
+When an element changes, update all relevant representations.
+
+Provide:
+- 2D top view
+- 3D perspective
+- Section view
+- Elevation view
+- Exploded building view
+
+Support multiple floors and buildings.
+
+---
+
+# 6. REALISTIC 3D RENDERING
+
+Create a professional photorealistic rendering system.
+
+Use physically based rendering.
+
+Support:
+
+- Realistic sunlight
+- Dynamic shadows
+- Global illumination where supported
+- Reflections
+- Glass transparency
+- Mirror materials
+- Realistic wood
+- Marble
+- Natural stone
+- Ceramic tiles
+- Concrete
+- Metal
+- Fabric
+- Paint
+- Water
+
+Provide adjustable:
+- Time of day
+- Sun direction
+- Light intensity
+- Exposure
+- Camera position
+- Camera field of view
+- Rendering quality
+
+Offer two rendering modes:
+
+A. Real-time 3D:
+Interactive visualization directly on Android.
+
+B. Ultra-realistic rendering:
+High-quality rendering using cloud processing when required.
+
+Optimize performance for mobile hardware.
+
+Provide quality presets:
+- Low
+- Medium
+- High
+- Ultra
+
+Do not simulate photorealistic rendering using static images.
+
+---
+
+# 7. VIRTUAL WALKTHROUGH
+
+Create a professional first-person virtual walkthrough.
+
+The architect must be able to:
+
+- Enter the building through its entrance.
+- Walk between rooms.
+- Explore different floors.
+- Look around freely.
+- Inspect furniture.
+- View architectural details.
+- Change materials.
+- Change lighting.
+- Switch between day and night.
+- View the garden and exterior.
+- Return to the floor plan.
+
+Implement:
+- Touch navigation
+- Camera rotation
+- Movement controls
+- Collision detection
+- Floor transitions
+- Navigation restrictions
+- First-person camera
+
+Provide realistic spatial proportions.
+
+The virtual walkthrough must use the actual generated 3D model, not a collection of unrelated rendered images.
+
+---
+
+# 8. INTERIOR DESIGN STUDIO
+
+Allow detailed design of every room.
+
+Support:
+
+- Living rooms
+- Bedrooms
+- Master bedrooms
+- Kitchens
+- Dining rooms
+- Bathrooms
+- Dressing rooms
+- Offices
+- Corridors
+- Staircases
+- Garages
+
+Each room must support independent editing.
+
+Allow the user to customize:
+
+- Furniture
+- Wall colors
+- Floor materials
+- Ceiling materials
+- Curtains
+- Doors
+- Windows
+- Decorative panels
+- Mirrors
+- Carpets
+- Paintings
+- Plants
+- Lighting
+- Decorative accessories
+
+All furniture must have editable real dimensions.
+
+Allow furniture to be moved, rotated, resized, duplicated, and deleted.
+
+Provide collision and clearance checks.
+
+---
+
+# 9. FURNITURE AND MATERIALS LIBRARY
+
+Create a searchable catalog.
+
+Categories:
+
+- Beds
+- Sofas
+- Chairs
+- Tables
+- Dining furniture
+- Wardrobes
+- Kitchen cabinets
+- Bathroom furniture
+- Lighting fixtures
+- Curtains
+- Decorative accessories
+- Plants
+- Flooring
+- Wall materials
+- Ceiling materials
+- Doors
+- Windows
+
+Each catalog item should support:
+
+- Name
+- Dimensions
+- Material
+- Color
+- Manufacturer when verified
+- Price when available
+- 3D asset
+- Texture
+- Product information
+
+Allow users to import custom 3D models.
+
+Support suitable formats such as GLB and glTF.
+
+Do not invent product prices or manufacturers.
+
+---
+
+# 10. LIGHTING AND ELECTRICAL DESIGN
+
+Create a dedicated technical module.
+
+Support:
+
+- Lighting plans
+- LED spotlights
+- Indirect lighting
+- Wall lights
+- Ceiling lights
+- Decorative lighting
+- Electrical outlets
+- Switches
+- Electrical circuits
+- Preliminary load calculations
+- Lighting intensity estimates in Lux
+
+Display fixtures in 2D and 3D.
+
+Clearly distinguish preliminary estimates from verified electrical engineering calculations.
+
+---
+
+# 11. LANDSCAPE AND EXTERIOR DESIGN
+
+Allow users to upload garden and landscape plans.
+
+Generate editable 3D landscape models.
+
+Include:
+
+- Gardens
+- Trees
+- Plants
+- Grass
+- Swimming pools
+- Pergolas
+- Outdoor seating
+- Terraces
+- Walkways
+- Fences
+- Gates
+- Outdoor lighting
+- Irrigation systems
+- Parking areas
+
+Provide plant information, dimensions, estimated mature size, and water requirements when available.
+
+---
+
+# 12. ENGINEERING STUDIES
+
+Create separate modules for:
+
+A. Structural engineering:
+- Foundations
+- Columns
+- Beams
+- Slabs
+- Reinforced concrete
+- Structural elements
+- Preliminary structural analysis
+
+B. Geotechnical engineering:
+- Soil reports
+- Bearing capacity
+- Soil classification
+- Foundation recommendations based on verified reports
+
+C. Electrical engineering:
+- Loads
+- Circuits
+- Protection
+- Distribution
+
+D. Plumbing:
+- Water supply
+- Drainage
+- Sanitation
+- Pipe routing
+
+E. HVAC:
+- Ventilation
+- Heating
+- Air conditioning
+
+F. Thermal engineering:
+- Insulation
+- Thermal performance
+- Energy efficiency
+
+G. Acoustic engineering:
+- Sound insulation
+- Noise considerations
+
+H. Fire safety:
+- Applicable fire safety requirements
+- Emergency circulation
+- Relevant safety provisions
+
+IMPORTANT ENGINEERING SAFETY:
+
+Never claim that AI-generated structural calculations or technical studies are officially approved.
+
+Use verified engineering calculation libraries and documented calculation methods where possible.
+
+Require validation by qualified professionals.
+
+Clearly display:
+- Input assumptions
+- Calculation methods
+- Applicable standards
+- Calculation results
+- Warnings
+- Validation status
+
+Never invent structural dimensions, reinforcement specifications, or safety compliance.
+
+---
+
+# 13. MOROCCAN REGULATORY KNOWLEDGE BASE
+
+The application must prioritize Morocco.
+
+Build a regulatory knowledge system using official, verifiable sources.
+
+Include relevant documents such as:
+
+- RPS: seismic regulations
+- RGC: applicable construction regulations
+- RTCM: thermal building regulations
+- Urban planning regulations
+- Local urban development plans
+- Building permit requirements
+- Applicable fire safety regulations
+- Relevant Moroccan technical standards
+
+Allow future international standards integration.
+
+For each regulatory document store:
+
+- Document title
+- Official source
+- Publication date
+- Version
+- Applicable region
+- Applicable building type
+- Relevant provisions
+- Last verified date
+
+Use official government and institutional sources.
+
+Never fabricate regulations or article numbers.
+
+When an official document cannot be verified, clearly mark the information as unverified.
+
+Allow authorized administrators to update the regulatory database.
+
+---
+
+# 14. BIM AND FILE INTEROPERABILITY
+
+Create an architecture-oriented project data model.
+
+Support export and import where technically feasible:
+
+- IFC
+- GLB
+- glTF
+- PDF
+- PNG
+- JPG
+- DXF
+- DWG through a verified compatible integration
+
+Provide:
+- Project metadata
+- Building levels
+- Room schedules
+- Door schedules
+- Window schedules
+- Material schedules
+- Element quantities
+
+Use OpenBIM principles.
+
+Preserve object dimensions and properties when exchanging data.
+
+Do not claim native DWG compatibility unless an actual compatible implementation exists.
+
+---
+
+# 15. QUANTITY TAKEOFF AND COST ESTIMATION
+
+Generate preliminary quantities for:
+
+- Concrete
+- Masonry
+- Flooring
+- Paint
+- Plaster
+- Doors
+- Windows
+- Insulation
+- Electrical fixtures
+- Plumbing fixtures
+- Furniture
+- Garden materials
+
+Allow the architect to enter local Moroccan prices.
+
+Support MAD as the default currency.
+
+Calculate:
+- Estimated quantities
+- Unit prices
+- Subtotals
+- Total project estimates
+- Alternative material costs
+
+Clearly identify estimates and assumptions.
+
+Never fabricate supplier prices.
+
+---
+
+# 16. AI ASSISTANT
+
+Create a conversational AI architectural assistant.
+
+It should understand Arabic, Moroccan Darija, French, and English.
+
+The assistant should answer architectural questions and help users:
+
+- Analyze uploaded plans
+- Improve room layouts
+- Suggest materials
+- Compare design alternatives
+- Explain architectural concepts
+- Review project measurements
+- Identify inconsistencies
+- Generate design descriptions
+- Prepare project documentation
+
+Use a configurable AI provider architecture.
+
+Support vision-capable models through secure backend APIs.
+
+Never put private API keys directly inside the Android application.
+
+Allow API configuration through secure server-side environment variables.
+
+If no AI credentials are configured, provide a clear setup screen and a functional non-AI fallback where possible.
+
+---
+
+# 17. USER INTERFACE AND EXPERIENCE
+
+Design a premium professional interface.
+
+Application name: AI ARCHITECT PRO.
+
+Visual identity:
+- Professional architectural aesthetic
+- Clean interface
+- Dark and light themes
+- Technical drawing-inspired elements
+- Elegant typography
+- Clear navigation
+- Modern icons
+- Smooth transitions
+
+Support Arabic RTL and French/English LTR.
+
+The dashboard should display:
+
+- New project
+- Import architectural plan
+- AI plan analysis
+- Recent projects
+- 3D studio
+- Interior design
+- Engineering studies
+- Virtual walkthrough
+
+Make the interface comfortable on Android smartphones.
+
+Support portrait and landscape orientations.
+
+Prioritize large interactive controls for 3D editing.
+
+---
+
+# 18. PROJECT MANAGEMENT
+
+Allow users to:
+
+- Create projects
+- Rename projects
+- Duplicate projects
+- Save projects
+- Open previous projects
+- Delete projects
+- Organize projects by folders
+- Save multiple design versions
+- Compare versions
+- Undo and redo operations
+- Restore previous versions
+
+Support offline access to locally saved projects.
+
+Provide cloud synchronization as an optional feature.
+
+---
+
+# 19. SECURITY AND RELIABILITY
+
+Implement:
+
+- Secure API communication
+- Authentication where required
+- Secure token storage
+- Permission management
+- Input validation
+- File size limits
+- Error handling
+- Backup mechanisms
+- Database migrations
+- Logging
+- Crash reporting hooks
+
+Ensure uploaded architectural plans remain private.
+
+Do not transmit project files to third parties without explicit user consent.
+
+---
+
+# 20. DEVELOPMENT RULES
+
+Follow these rules strictly:
+
+1. Build real working functionality.
+2. Do not create fake buttons.
+3. Do not use static screenshots as substitutes for working 3D models.
+4. Do not hardcode AI responses as if they were real analysis.
+5. Separate frontend, backend, AI services, and geometry generation.
+6. Write maintainable code.
+7. Document complex engineering algorithms.
+8. Add unit tests.
+9. Add integration tests.
+10. Test on different Android screen sizes.
+11. Optimize memory and battery consumption.
+12. Handle network failures gracefully.
+13. Keep the application modular and extensible.
+
+When a feature requires an external API or paid service, document the dependency and provide a configuration mechanism.
+
+When a feature cannot yet be fully implemented, label it as planned or unavailable instead of pretending it works.
+
+---
+
+# 21. REQUIRED DEVELOPMENT DELIVERABLES
+
+Create:
+
+1. Complete Android source code.
+2. Backend source code.
+3. Database schema.
+4. AI service integration.
+5. 3D reconstruction module.
+6. 3D visualization module.
+7. Project documentation.
+8. API documentation.
+9. Installation instructions.
+10. Configuration guide.
+11. Automated tests.
+12. A working debug APK.
+13. A release build configuration.
+
+Include a README explaining how to run the Android app and backend.
+
+---
+
+# 22. IMPLEMENTATION PRIORITY
+
+Build in the following order:
+
+PHASE 1:
+- Android project
+- Dashboard
+- Project management
+- Image upload
+- AI plan analysis
+- Measurement calibration
+- Architectural element detection
+
+PHASE 2:
+- Architectural editing
+- Room detection
+- Wall reconstruction
+- Automatic 3D geometry generation
+- 2D/3D synchronization
+
+PHASE 3:
+- AI architectural improvement
+- Alternative layouts
+- Furniture library
+- Interior design
+
+PHASE 4:
+- Realistic materials
+- Lighting
+- Real-time 3D
+- Virtual walkthrough
+- High-quality rendering
+
+PHASE 5:
+- Landscape design
+- Engineering modules
+- BIM interoperability
+- Regulatory database
+- Cost estimation
+- PDF and technical exports
+
+Start with Phase 1 immediately, then continue through the other phases without abandoning the project.
+
+At every phase:
+- Implement
+- Build
+- Test
+- Fix errors
+- Document progress
+
+Do not stop after generating the initial Android interface.
+
+The final goal is a real professional AI-powered architectural design application for Android, capable of transforming architectural images into editable, measurable, improved, and realistic 3D building projects.
