@@ -36,7 +36,95 @@ class MainActivity: ComponentActivity() {
  OutlinedTextField(length,{length=it},label={Text("Known length (m)")}); OutlinedTextField(width,{width=it},label={Text("Known width (m)")}); OutlinedTextField(height,{height=it},label={Text("Known height (m)")}); OutlinedTextField(price,{price=it},label={Text("Floor unit price (MAD/m²), optional")})
  val l=length.toDoubleOrNull(); val w=width.toDoubleOrNull(); val h=height.toDoubleOrNull(); val valid=listOf(l,w,h).all{it!=null && it.isFinite() && it>0 && it<=10000}
  Button(onClick={ val j=JSONObject().put("name",name).put("length",length).put("width",width).put("height",height).put("price",price); File(current!!,"project.json").writeText(j.toString()); status="Saved locally" }){Text("Save project")}
- if(valid){ val l=l!!; val w=w!!; val h=h!!; val area=l*w; Text("Floor area: %.2f m²".format(area)); price.toDoubleOrNull()?.takeIf{it.isFinite() && it>=0}?.let{Text("Floor estimate: %.2f MAD".format(area*it))}; Row { TextButton(onClick={view3d=false}){Text("2D")}; TextButton(onClick={view3d=true}){Text("Axonometric")}}; Canvas(Modifier.fillMaxWidth().height(260.dp).background(Color(0xFF18282D))){ val s=minOf(size.width/(l+w+1).toFloat(),size.height/(l+w+h!!+1).toFloat())*.8f; fun p(x:Double,y:Double,z:Double):Offset=if(view3d) Offset(size.width/2+((x-y)*s).toFloat(),size.height*.55f+((x+y)*s*.4-z*s).toFloat()) else Offset(size.width*.1f+(x*s).toFloat(),size.height*.1f+(y*s).toFloat()); val pts=listOf(p(0.0,0.0,0.0),p(l,0.0,0.0),p(l,w,0.0),p(0.0,w,0.0)); for(i in 0..3)drawLine(Color.Cyan,pts[i],pts[(i+1)%4],3f); if(view3d){val top=listOf(p(0.0,0.0,h),p(l,0.0,h),p(l,w,h),p(0.0,w,h)); for(i in 0..3){drawLine(Color.LightGray,top[i],top[(i+1)%4],3f);drawLine(Color.LightGray,pts[i],top[i],3f)}} } }
+ if (valid) {
+    val l = l!!
+    val w = w!!
+    val h = h!!
+    val area = l * w
+
+    Text("Floor area: %.2f m²".format(area))
+
+    price.toDoubleOrNull()
+        ?.takeIf { it.isFinite() && it >= 0 }
+        ?.let {
+            Text("Floor estimate: %.2f MAD".format(area * it))
+        }
+
+    Row {
+        TextButton(onClick = { view3d = false }) {
+            Text("2D")
+        }
+        TextButton(onClick = { view3d = true }) {
+            Text("Axonometric")
+        }
+    }
+
+    Canvas(
+        Modifier.fillMaxWidth()
+            .height(260.dp)
+            .background(Color(0xFF18282D))
+    ) {
+        val s = minOf(
+            size.width / (l + w + 1).toFloat(),
+            size.height / (l + w + h + 1).toFloat()
+        ) * 0.8f
+
+        fun p(x: Double, y: Double, z: Double): Offset {
+            return if (view3d) {
+                Offset(
+                    size.width / 2 + ((x - y) * s).toFloat(),
+                    size.height * 0.55f +
+                        ((x + y) * s * 0.4 - z * s).toFloat()
+                )
+            } else {
+                Offset(
+                    size.width * 0.1f + (x * s).toFloat(),
+                    size.height * 0.1f + (y * s).toFloat()
+                )
+            }
+        }
+
+        val pts = listOf(
+            p(0.0, 0.0, 0.0),
+            p(l, 0.0, 0.0),
+            p(l, w, 0.0),
+            p(0.0, w, 0.0)
+        )
+
+        for (i in 0..3) {
+            drawLine(
+                Color.Cyan,
+                pts[i],
+                pts[(i + 1) % 4],
+                3f
+            )
+        }
+
+        if (view3d) {
+            val top = listOf(
+                p(0.0, 0.0, h),
+                p(l, 0.0, h),
+                p(l, w, h),
+                p(0.0, w, h)
+            )
+
+            for (i in 0..3) {
+                drawLine(
+                    Color.LightGray,
+                    top[i],
+                    top[(i + 1) % 4],
+                    3f
+                )
+                drawLine(
+                    Color.LightGray,
+                    pts[i],
+                    top[i],
+                    3f
+                )
+            }
+        }
+    }
+}
  Text(status); Text("AI analysis, BIM, photorealism and engineering validation are not available in this build.") }
  } }
  }
